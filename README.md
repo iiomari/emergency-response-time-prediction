@@ -11,6 +11,8 @@ congestion and dispatch priority.
 Course project for **Big Data Analytics (ISY 356)**, King Saud University. Instructor: Dr. Meraj.
 Team repository: [moath-04/Big-Data-Project](https://github.com/moath-04/Big-Data-Project).
 
+**Live demo:** [demo.omar0.sa](https://demo.omar0.sa) — a pixel city where you set the hour, weather, traffic, road and area, and the model estimates the response time live in the browser (same Linear Regression, verified against Python on the test set).
+
 ## Results
 
 | Method | Validation MAE (min) | Test MAE (min) |
@@ -74,6 +76,7 @@ availability at dispatch time could not be confirmed. Using it could leak inform
 ├── figures/                     # charts used in this README
 ├── reports/
 │   └── DATA_CLEANING.md
+├── docs/                        # live pixel-city demo (GitHub Pages)
 ├── app/                         # Streamlit demo
 │   ├── app.py
 │   └── export_model.py
