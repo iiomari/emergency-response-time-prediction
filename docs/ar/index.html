@@ -22,7 +22,7 @@ button:active{transform:translateY(2px)}
 button[aria-pressed=true]{background:var(--y);color:#10121c;border-color:var(--y)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+.lang{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;font-family:Tajawal,system-ui,sans-serif;font-size:15px;line-height:1}.lang a,.lang b{padding:7px 12px;text-decoration:none}.lang b{background:var(--y);color:#111;font-weight:700}.lang a{color:var(--ink)}.lang a:hover{background:var(--line)}</style>
 </head>
 <body>
 <style>
@@ -39,7 +39,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--c);outline-offs
 .cam{overflow-x:auto;scrollbar-width:none}.cam::-webkit-scrollbar{display:none}
 @media(max-width:700px){.stage{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:6px;padding-bottom:6px}#cv{min-width:640px}.hud{top:12px;padding:4px 6px}.hud .k{font-size:11px}.tip{display:none}}
 </style>
-<div class="top"><h1 class="px" style="font-size:clamp(20px,3vw,28px)">زمن الاستجابة · المدينة الحيّة</h1><span style="display:flex;gap:10px;align-items:center"><a id="lang" href="../" hidden style="color:var(--c)">English</a><span class="badge px" id="check"></span></span></div>
+<div class="top"><h1 class="px" style="font-size:clamp(20px,3vw,28px)">زمن الاستجابة · المدينة الحيّة</h1><span style="display:flex;gap:10px;align-items:center"><span class="lang"><b>عربي</b><a id="lang" href="../" data-p="" hreflang="en">EN</a></span><span class="badge px" id="check"></span></span></div>
 <div class="stage">
 <div class="cam" id="cam"><canvas id="cv" width="480" height="216" aria-label="مدينة بكسل. اضغط على المدينة أو الضواحي أو الريف لتحديد مكان الحادث."></canvas></div>
 <div class="hud l"><div class="k px">الوقت</div><div class="v num" id="clock" dir="ltr">02:00</div></div>
@@ -96,7 +96,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--y)}
 <button class="send px" id="send">أرسل الإسعاف</button>
 <div class="lbl px">لماذا هذا الرقم؟</div>
 <div class="why" id="why"></div>
-<div class="foot">نموذج الانحدار الخطي من المشروع يعمل داخل متصفحك · متوسط الخطأ 3.00 دقيقة على بيانات الاختبار (مقابل 6.21 للنموذج المرجعي) · البيانات اصطناعية من Kaggle، والعرض لأغراض أكاديمية فقط. مدى الرؤية يُحدَّد تلقائيًا حسب الطقس.</div>
+
 </div>
 </div>
 
@@ -111,7 +111,7 @@ const predict=r=>{const v=vec(r);let y=M.intercept;for(const k in M.coef)y+=M.co
 const explain=r=>{const v=vec(r),g={};for(const k in M.coef){const f=ALL.find(c=>k.startsWith((NUM.includes(c)?"num__":"cat__")+c));g[f]=(g[f]||0)+M.coef[k]*(v[k]-M.mu[k])}return g};
 let ok=0;for(const r of S)if(Math.abs(predict(r)-r.pred)<1e-6)ok++;
 document.getElementById("check").textContent=`✓ مطابق لنتائج Python في ${ok}/${S.length} سجل اختبار`;
-if(/omar0\.sa$|github\.io$/.test(location.hostname))document.getElementById("lang").hidden=false;
+(()=>{const a=document.getElementById("lang"),on=/omar0\.sa$|github\.io$/.test(location.hostname);if(!on){a.href="https://demo.omar0.sa/"+a.dataset.p;a.target="_blank";a.rel="noopener"}})();
 const VIS={clear:10000,rain:2000,snow:1000,fog:250};
 const f1=x=>x.toFixed(1),$=id=>document.getElementById(id);
 
