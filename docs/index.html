@@ -39,7 +39,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--c);outline-offs
 .cam{overflow-x:auto;scrollbar-width:none}.cam::-webkit-scrollbar{display:none}
 @media(max-width:700px){.stage{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:6px;padding-bottom:6px}#cv{min-width:640px}.hud{top:12px;padding:4px 6px}.hud .k{font-size:7px}.tip{display:none}}
 </style>
-<div class="top"><h1 class="px">ER-TIME · LIVE CITY</h1><span style="display:flex;gap:10px;align-items:center"><span class="lang"><b>EN</b><a id="lang" href="ar/" data-p="ar/" hreflang="ar">عربي</a></span><span class="badge px" id="check"></span></span></div>
+<div class="top"><h1 class="px">ER-TIME · LIVE CITY</h1><span style="display:flex;gap:10px;align-items:center"><span class="lang"><b>EN</b><a id="lang" href="ar/" data-p="ar/" hreflang="ar">عربي</a></span></span></div>
 <div class="stage">
 <div class="cam" id="cam"><canvas id="cv" width="480" height="216" aria-label="Pixel city. Tap the city, suburbs or fields to place the accident."></canvas></div>
 <div class="hud l"><div class="k px">TIME</div><div class="v px" id="clock">02:00</div></div>
@@ -110,7 +110,7 @@ const vec=r=>{const v={};for(const c of NUM){const x=r[c];v["num__"+c]=(x==null|
 const predict=r=>{const v=vec(r);let y=M.intercept;for(const k in M.coef)y+=M.coef[k]*v[k];return y};
 const explain=r=>{const v=vec(r),g={};for(const k in M.coef){const f=ALL.find(c=>k.startsWith((NUM.includes(c)?"num__":"cat__")+c));g[f]=(g[f]||0)+M.coef[k]*(v[k]-M.mu[k])}return g};
 let ok=0;for(const r of S)if(Math.abs(predict(r)-r.pred)<1e-6)ok++;
-document.getElementById("check").textContent=`✓ MATCHES PYTHON ON ${ok}/${S.length} TEST ROWS`;
+
 (()=>{const a=document.getElementById("lang"),on=/omar0\.sa$|github\.io$/.test(location.hostname);if(!on){a.href="https://demo.omar0.sa/"+a.dataset.p;a.target="_blank";a.rel="noopener"}})();
 const VIS={clear:10000,rain:2000,snow:1000,fog:250};
 const f1=x=>x.toFixed(1),$=id=>document.getElementById(id);
